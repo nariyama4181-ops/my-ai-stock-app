@@ -22,7 +22,7 @@
 4. PRの説明には、概要、変更内容、テスト結果、リスク、引き継ぎ事項を書く。
 5. PRを出すタイミングで `docs/agent-handoff.md` を更新する。
 6. ダニラドはPRの差分を確認し、結果と次の行動をユーザーへ日本語で簡潔に報告する。
-7. マージはユーザーの承認後。マージ後は引き継ぎメモの「次にやること」を更新する。
+7. マージはユーザーの承認後、またはユーザーがダニラドに判断を委任した範囲ではダニラドの確認後。マージ後は引き継ぎメモの「次にやること」を更新する。
 
 ## ルール
 
@@ -38,8 +38,8 @@
 
 - 言語：Python
 - 既定ブランチ：`main`
-- 主なファイル：`my_stock_app.py`、`daily_batch.py`、`requirements.txt`、`.devcontainer/`、`.github/`
-- READMEは未作成。アプリの目的、実行方法、テスト方法を確認したらREADMEを追加する。
+- 主なファイル：`my_stock_app.py`、`daily_batch.py`、`requirements.txt`、`README.md`、`.devcontainer/`、`.github/`
+- README追加済み。実行方法とテスト方法はREADMEと引き継ぎメモに記録されている。
 
 ## 完了の定義
 

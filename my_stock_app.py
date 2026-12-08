@@ -4,9 +4,10 @@ import pandas as pd
 import requests
 import random
 import time
+import os
 
 # --- 基本設定 ---
-LINE_TOKEN = "LucgCjeDzafsZlaOsr1teLcP3ovJAbJpF/YN1coBeBDPtuBepCm/dEnnsaobgfYRtcE73DzhG2YPZzEC8CS6A+oia3kxHWKCMXKcV7EEjiN9xdiEfbXd529mqYdYwyFoUWrSGimxJDy391Ze8UlE8QdB04t89/1O/w1cDnyilFU="
+LINE_TOKEN = os.environ.get("LINE_TOKEN", "")
 
 TICKER_NAMES = {
     "1810.T": "松井建設", "8306.T": "三菱UFJ", "8035.T": "東京エレクトロン", "6758.T": "ソニーG",
@@ -18,6 +19,9 @@ TICKER_NAMES = {
 }
 
 def broadcast_line(message):
+    if not LINE_TOKEN:
+        st.error("LINE_TOKEN が設定されていません。環境変数に設定してください。")
+        return
     url = "https://api.line.me/v2/bot/message/broadcast"
     headers = {"Content-Type": "application/json", "Authorization": f"Bearer {LINE_TOKEN}"}
     chunks = [message[i:i+2000] for i in range(0, len(message), 2000)]
