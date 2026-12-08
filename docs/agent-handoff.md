@@ -20,8 +20,8 @@
 ## 次にやること
 
 1. ユーザーがLINEトークンを再発行し、GitHub SecretsとStreamlit実行環境に新しい `LINE_TOKEN` を設定する。
-2. 自動テストの整備を検討する。
-3. `requirements.txt` の重複行と未使用依存の整理。
+2. 未使用依存（scikit-learn、plotly）を残すか判断する。
+3. GitHub Actionsの定期実行で実データのバッチ完走を確認する。
 
 ## 確認済みコマンド
 
@@ -37,7 +37,7 @@
 - 実データでのバッチ完走（GitHub Actions環境での確認が残る）
 - LINEへの実配信（意図的に未実施）
 - トークン再発行後の新しい `LINE_TOKEN` の設定完了
-- `requirements.txt` の重複行と、現行コードで未使用の依存（scikit-learn、plotly）の整理要否
+- 現行コードで未使用の依存（scikit-learn、plotly）を残すかどうかの判断
 - Pythonバージョンの統一（GitHub Actionsは3.9、開発コンテナは3.11）
 
 ## 検証ログ
@@ -46,3 +46,4 @@
 - 2026-12-08：ダニラドが `my_stock_app.py`、`daily_batch.py`、`requirements.txt`、GitHub Actions設定、開発コンテナ設定を読み取り、実行方法とテスト方法を静的に確認した。コードの実行はしていない。
 - 2026-12-08：ダニラドがコード実行による動作確認を実施した。依存インストール、構文確認、Streamlit起動（HTTP 200）は成功。解析関数は合成データで正常動作し、バッチは合成データでランキング生成まで成功、`LINE_TOKEN` 未設定時は配信せずエラー表示で終わることを確認した。実データ取得は確認環境でyfinance側のタイムアウトにより完走しなかった。LINEへの実配信は行っていない。
 - 2026-12-08：Issue #4対応として `my_stock_app.py` が環境変数 `LINE_TOKEN` から読むように変更した。構文確認、Streamlit起動（HTTP 200）、未設定時に配信処理が呼ばれないことを確認した。
+- 2026-12-08：Issue #6対応として自動テスト（解析関数、ランキング生成、未設定時ガードの3件）を追加し、ローカルで全件通過した。GitHub Actionsでもテストを実行するワークフローを追加し、`requirements.txt` の重複行を取り除いた。
