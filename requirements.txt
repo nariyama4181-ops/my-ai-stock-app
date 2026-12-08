@@ -4,7 +4,3 @@ pandas
 requests
 scikit-learn
 plotly
-yfinance
-pandas
-requests
-scikit-learn
